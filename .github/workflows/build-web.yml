@@ -1,0 +1,26 @@
+# Builds the web version on every push and pull request, so a change that does not build is seen
+# before anyone deploys it. Deploys nothing.
+name: Build web
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup target add wasm32-unknown-unknown
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: web-${{ hashFiles('Cargo.lock') }}
+          restore-keys: web-
+      - name: Install wasm-bindgen and wasm-opt
+        run: ./deploy/tools.sh
+      - run: ./deploy/build-web.sh
