@@ -39,7 +39,7 @@ fn main() {
         .insert_resource(rng::Rng::new(bridge::seed()))
         .insert_resource(organism::Control::default())
         .add_systems(Startup, (setup_camera, draw::setup_gizmos))
-        .add_systems(First, follow_speed)
+        .add_systems(First, (follow_speed, cap_density))
         .add_plugins((
             background::BackgroundPlugin,
             organism::OrganismPlugin,
@@ -72,5 +72,21 @@ fn follow_speed(mut time: ResMut<Time<Virtual>>) {
     let speed = bridge::speed();
     if time.relative_speed() != speed {
         time.set_relative_speed(speed);
+    }
+}
+
+/// Phones have screens of 3 or more device pixels per CSS pixel: drawn at that density, with the
+/// bloom, the game would heat the phone for lines no one can tell apart. On the web it draws at
+/// 2 pixels per CSS pixel at most, whatever the screen, and follows the density as it changes
+/// (a rotation, a zoom, the page moved to another screen).
+fn cap_density(mut windows: Query<&mut Window>) {
+    if !cfg!(target_arch = "wasm32") {
+        return;
+    }
+    for mut window in &mut windows {
+        let wanted = window.resolution.base_scale_factor().clamp(1.0, 2.0);
+        if window.resolution.scale_factor_override() != Some(wanted) {
+            window.resolution.set_scale_factor_override(Some(wanted));
+        }
     }
 }

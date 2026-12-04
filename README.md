@@ -34,6 +34,23 @@ En ligne : `https://<domaine>/project-noplay/` (primo-ideas.xyz une fois déploy
   renforce les parties existantes au lieu d'en ajouter. L'organisme grandit doucement, la vue
   recule avec lui.
 
+## Mobile d'abord
+
+Pensé pour un téléphone, tenu en portrait ou en paysage, et la rotation en cours de partie :
+
+- L'organisme a la même taille à l'écran dans les deux sens : la vue se règle sur le **petit côté**
+  de l'écran (12 rayons de l'organisme), le grand côté montre simplement plus d'eau.
+- **Plein écran** au toucher sur ENTRER (Android), et le bouton ⤢ du HUD pour en sortir ou y revenir.
+  Sur iPhone, Safari ne permet pas le plein écran d'une page : l'**ajout à l'écran d'accueil**
+  (manifeste, icônes) l'ouvre sans les barres du navigateur, dans les deux orientations.
+- **L'écran reste allumé** (Wake Lock) : en noplay, personne ne le touche.
+- La résolution est plafonnée à **2 pixels par pixel CSS** : au-delà, le téléphone chaufferait
+  pour des traits qu'on ne distingue pas.
+- Les boutons font au moins 44 px, le HUD évite l'encoche et la barre du bas (safe areas), et la
+  page d'entrée se resserre en paysage et défile si le clavier ne lui laisse pas la place.
+- En play, le doigt posé guide l'organisme tant qu'il reste posé. Le pincement et le double
+  toucher ne zooment pas la page.
+
 ## Technique
 
 Rust et Bevy 0.19 (la même pile que project-racing), en 2D : des disques remplis (maillages
@@ -47,7 +64,8 @@ src/creatures.rs   les créatures : naissance, comportement, dessin
 src/background.rs  l'eau : poussières en parallaxe, nuages lointains
 src/draw.rs        disques, couleurs lumineuses, ondes
 src/bridge.rs      ce que la page et le jeu se disent (noplay, compteur, pseudo)
-web/index.html     la page : pseudo, chargement, HUD
+web/index.html     la page : pseudo, chargement, HUD, plein écran, écran allumé
+web/manifest.webmanifest, web/icon-*.png   l'ajout à l'écran d'accueil
 deploy/            construction web et mise en ligne
 ```
 

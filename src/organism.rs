@@ -22,8 +22,9 @@ pub const BIRTH_RADIUS: f32 = 18.0;
 const MAX_PER_KIND: u32 = 8;
 const ABSORB_TIME: f32 = 1.8;
 const GOLDEN_ANGLE: f32 = 2.399_963;
-/// How many of the organism's radii the shorter side of the screen shows.
-const VIEW_RADII: f32 = 14.0;
+/// How many of the organism's radii the shorter side of the screen shows, in portrait or in
+/// landscape alike: a phone held either way sees the organism at the same size.
+const VIEW_RADII: f32 = 12.0;
 
 pub struct OrganismPlugin;
 
